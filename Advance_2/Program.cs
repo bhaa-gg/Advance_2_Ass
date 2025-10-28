@@ -7,6 +7,53 @@ namespace Advance_2
     internal class Program
     {
 
+        public static int[] GenerateArr(int n)
+        {
+            int[] arr = new int[n]; // حجز n عناصر في المصفوفة
+
+            for (int i = 0; i < n; i++)
+            {
+                Console.Write($"Enter element {i + 1}: ");
+                int.TryParse(Console.ReadLine(), out arr[i]);
+            }
+
+            return arr;
+        }
+
+        public static List<int> Intersection(int []arr1 , int[] arr2) {
+            List<int> list = new List<int> ();
+            foreach (int item in arr1) { 
+            if (arr2.Contains(item)) { 
+                    list.Add (item);
+                    var temp = arr2.ToList();  
+                    temp.Remove(item);
+                    arr2 = temp.ToArray();     
+            }
+            }
+            return list;
+        }
+
+        public static void PushToStack(int []arr) {
+        
+            Stack<int> stack = new Stack<int>();
+
+            for (int i = 0; i <arr.Length; i++) stack.Push(arr[i]);
+
+            Console.Write("Enter Target Value : ");
+            int.TryParse(Console.ReadLine(), out int target);
+
+            int count = 0;
+            foreach (int item in stack)
+            {
+                count++;
+                if (item == target) {
+                    Console.WriteLine($"Target was found successfully and the count = {count}");
+                    return;
+                }
+            }
+            Console.WriteLine("Target was not found");
+
+        }
 
         public static void queriesCheck(int[] arr , int queriesNum )
         {
@@ -165,9 +212,62 @@ namespace Advance_2
             //}
             #endregion
 
-            #region MyRegion
+            #region Q10
+            //int[] arr = { 1, 2, 3, 4, 5, 6 };
+            //PushToStack(arr);
+            #endregion
+
+
+
+
+            #region Q11
+
+            //Console.Write("Enter  First Count : ");
+            //int.TryParse(Console.ReadLine(), out int  n1);
+            //Console.Write("Enter  Second Count : ");
+            //int.TryParse(Console.ReadLine(), out int  n2);
+            //int[] arr1 = GenerateArr(n1);
+            //int[] arr2 = GenerateArr(n2);
+            //Console.WriteLine("-------------");
+            //foreach (var item in Intersection(arr1, arr2))
+            //{
+            //    Console.WriteLine(item);
+            //}
+            #endregion
+
+
+            #region Q12
 
             #endregion
+
+            #region Q13
+
+            //Queue<int> queue = new Queue<int>();
+            //queue.Enqueue(1);
+            //queue.Enqueue(2);
+            //queue.Enqueue(3);
+            //queue.Enqueue(4);
+            //queue.Enqueue(5);
+
+            //int.TryParse(Console.ReadLine(), out int K);
+            //Stack<int> stack = new Stack<int>();
+
+            //for (int i = 0; i < K; i++) stack.Push(queue.Dequeue());
+
+            //Queue<int> queue2 = new Queue<int>();
+            //while (stack.Count > 0)
+            //{
+            //    queue2.Enqueue(stack.Pop());
+            //}
+            //while (queue.Count > 0)
+            //{
+            //    queue2.Enqueue(queue.Dequeue());
+            //}
+
+
+            //foreach (var item in queue2)  Console.Write(item + " ");
+            #endregion
+
 
         }
 
